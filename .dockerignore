@@ -1,0 +1,11 @@
+.git
+.gitignore
+README.md
+.github
+*.md
+.env
+.vscode
+.idea
+*.exe
+*.test
+*.out

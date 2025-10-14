@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe Online</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Tic-Tac-Toe Online</h1>
+            <p class="subtitle">Multiplayer WebSocket Game</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-label">Active Rooms:</span>
+                <span class="stat-value">{{.RoomsCount}}</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Server:</span>
+                <span class="stat-value">{{.Host}}</span>
+            </div>
+        </div>
+
+        <div class="login-form" id="loginForm">
+            <h2>Join Game</h2>
+            <input type="text" id="playerName" placeholder="Enter your name" maxlength="20" autofocus>
+            <button onclick="connect()">Start Playing</button>
+        </div>
+
+        <div class="game-container" id="gameContainer" style="display: none;">
+            <div class="game-info">
+                <div class="player-info">
+                    <span class="label">You:</span>
+                    <span id="yourName" class="player-name"></span>
+                    <span id="yourSymbol" class="symbol"></span>
+                </div>
+                <div class="status-message" id="statusMessage">Waiting for opponent...</div>
+                <div class="player-info">
+                    <span class="label">Opponent:</span>
+                    <span id="enemyName" class="player-name">---</span>
+                </div>
+            </div>
+
+            <div class="board" id="board">
+                <div class="cell" data-index="0" onclick="makeMove(0)"></div>
+                <div class="cell" data-index="1" onclick="makeMove(1)"></div>
+                <div class="cell" data-index="2" onclick="makeMove(2)"></div>
+                <div class="cell" data-index="3" onclick="makeMove(3)"></div>
+                <div class="cell" data-index="4" onclick="makeMove(4)"></div>
+                <div class="cell" data-index="5" onclick="makeMove(5)"></div>
+                <div class="cell" data-index="6" onclick="makeMove(6)"></div>
+                <div class="cell" data-index="7" onclick="makeMove(7)"></div>
+                <div class="cell" data-index="8" onclick="makeMove(8)"></div>
+            </div>
+
+            <div class="game-actions">
+                <button class="btn-secondary" onclick="newGame()">New Game</button>
+            </div>
+        </div>
+
+        <div class="connection-status" id="connectionStatus">
+            <span class="status-indicator" id="statusIndicator"></span>
+            <span id="statusText">Not connected</span>
+        </div>
+    </div>
+
+    <script src="/static/js/game.js"></script>
+</body>
+</html>
